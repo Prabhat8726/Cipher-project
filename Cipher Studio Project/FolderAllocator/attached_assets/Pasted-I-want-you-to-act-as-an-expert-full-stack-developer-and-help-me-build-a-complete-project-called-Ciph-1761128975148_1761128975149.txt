@@ -1,0 +1,118 @@
+I want you to act as an expert full-stack developer and help me build a complete project called CipherStudio – A Browser-Based React IDE. The goal is to create an online coding environment similar to CodeSandbox or StackBlitz, where users can write React code directly in the browser, manage multiple files, preview their app live, and save or reload their projects. The project should be fully functional, end-to-end, and built with React (frontend), Node.js + Express (backend), and MongoDB Atlas for persistence.
+
+Please generate the project step-by-step and file-by-file, explaining each part before giving the code. The final output should include separate folders for frontend and backend, a clear project structure, and working code that can be run locally or deployed.
+
+🔧 Functional Requirements (MVP)
+
+File Management System: Users can create, delete, open, and rename files. Each file’s content should be editable and stored in memory as an object (e.g., { filename: content }).
+
+Code Editor: Integrate either Monaco Editor or Sandpack Editor to allow writing React code inside the browser.
+
+Live Preview: Implement a live preview window using Sandpack so the written React code executes and renders in real time.
+
+Save & Load Projects:
+
+Frontend: Save projects to localStorage using a unique projectId.
+
+Backend: Optionally, connect to MongoDB and create REST APIs to persist projects permanently.
+
+POST /project → Save project
+
+GET /project/:id → Load project
+
+PUT /project/:id → Update project
+
+DELETE /project/:id → Delete project
+
+User Interface: A minimal and responsive layout with three main sections — left sidebar (file explorer), center (code editor), and right panel (live preview). Use Tailwind CSS for styling.
+
+Core Logic: Real-time synchronization between the editor and preview window using React state.
+
+🌙 Optional Enhancements (Bonus)
+
+If time allows, include optional features like a dark/light theme switcher, autosave toggle, login/register system with JWT, and responsive design for tablet/desktop. Also, add deployment instructions using Vercel (frontend) and Render/Railway (backend).
+
+🧱 Expected Folder Structure
+CipherStudio/
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── FileExplorer.jsx
+│   │   │   ├── Editor.jsx
+│   │   │   ├── Preview.jsx
+│   │   ├── App.jsx
+│   │   ├── index.js
+│   ├── package.json
+│   └── tailwind.config.js
+│
+├── backend/
+│   ├── server.js
+│   ├── routes/
+│   │   ├── projectRoutes.js
+│   ├── models/
+│   │   ├── Project.js
+│   ├── controllers/
+│   │   ├── projectController.js
+│   ├── package.json
+│
+└── README.md
+
+🧩 Step-by-Step Code Generation Request
+
+Please generate the code in the following order so that I can build and test along the way:
+
+Create the overall folder structure and describe it.
+
+Write the frontend code first, component by component:
+
+FileExplorer.jsx – handles creating, deleting, and selecting files.
+
+Editor.jsx – uses Monaco/Sandpack for code editing.
+
+Preview.jsx – live React output display.
+
+App.jsx – integrates the three components and manages state.
+
+index.js – entry point for the React app.
+
+Configure Tailwind CSS and basic styles for layout.
+
+Then move to the backend:
+
+server.js – Express app setup with MongoDB connection.
+
+Project.js – Mongoose schema for saving project files.
+
+projectRoutes.js and projectController.js – handle API logic for CRUD operations.
+
+Finally, write the README.md with setup instructions for local run and deployment (Vercel + Render).
+
+After code generation, provide a short demo script describing how the app works (creating files, editing, previewing, saving).
+
+🎯 Deliverables
+
+By the end, I want:
+
+Fully working code for frontend and backend.
+
+Each file’s content shown clearly and separately.
+
+Explanations before each code block.
+
+Step-by-step setup guide and dependency list.
+
+Optional deployment steps for Vercel + Render.
+
+🧭 Key Focus
+
+Ensure the generated project:
+
+Runs React code dynamically using Sandpack.
+
+Allows file CRUD and live preview in real time.
+
+Can save and reload projects.
+
+Has clean, readable, and modular code.
+
+Is easy to deploy and demonstrate.
